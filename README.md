@@ -1,26 +1,12 @@
-# AI Office — Wall Street
+# AI办公室（GitHub Pages 静态版）
 
-华尔街纽交所 3D 场景的静态版，可以直接放到 GitHub Pages 上，别人打开链接就能玩。
+把这个目录里的全部文件传到 GitHub Pages 仓库根目录，`index.html` 在根目录即可打开游玩。
 
-## 玩法
+- 画面、3D 场景、材质、员工和操作与 Muse 里的 AI办公室空间一致，是同一份客户端打包。
+- 没有后台服务器：员工任务、群聊、风控规则和迭代记录存在每位访客自己的浏览器里，互不影响。
+- 行情是真实数据，经 AlgoGP 公开接口读取（上游为 Coinbase / Yahoo Finance 等），可能延迟；取不到时会明说，不模拟价格。数据来源：https://www.algogp.com/docs/api/quotes 与 https://www.algogp.com/docs/api/candles
+- 群聊和会议在静态版里由本地同事逻辑接话（没有云端模型），外部 AI 仍只在经纪席位盯行情，不代他们发言。
+- 材质为 Poly Haven CC0 真扫描 PBR（KTX2），下载量较大，首次打开请等华尔街建好。
 
-- **拖动**：360° 旋转视角；**滚轮**：缩放；**WASD**：移动
-- **自动巡游**：默认开启，点击画面暂停
-- **进办公室**：切换到室内工位，看 Agent 们打字，右侧有群聊
-- **季节 / 白天夜晚 / 天气**：手动切换，也会自动轮换（春晴、夏雨、秋鸽、冬雪）
-- 街上有车流、红绿灯、斑马线、行人、鸽子、喷泉和黄铜色铜牛
-
-## 部署到 GitHub Pages
-
-1. 新建一个公开仓库（比如 `ai-office`）
-2. 把本目录的 `index.html` 上传到仓库根目录
-3. 仓库 **Settings → Pages → Branch** 选 `main` / `(root)`，保存
-4. 等一两分钟，访问 `https://<用户名>.github.io/ai-office/` 即可
-
-也可以直接双击本地打开 `index.html` 预览（需要联网加载 Three.js CDN）。
-
-## 说明
-
-- 单文件 `index.html`，无构建步骤；3D 引擎用 Three.js（CDN 引入）
-- 这是简化版：建筑、车辆、行人均为程序化低多边形模型，保证加载快、手机也能跑
-- 无任何个人姓名与定位信息
+## 部署
+Fork或下载本仓，Settings→Pages→main/root，打开链接即玩。本地`python -m http.server`后打开localhost。
